@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Om@R Math Care - নবম/দশম গণিত পরীক্ষা</title>
+    <!-- MathJax for Book-like Math Rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Serif Bengali', 'SolaimanLipi', Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 0;
+            color: #111;
+            line-height: 1.6;
+        }
+        .header-bar {
+            background: #1a237e;
+            color: #fff;
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .timer-box {
+            background: #d32f2f;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 18px;
+            letter-spacing: 1px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.08);
+            border: 1px solid #ddd;
+        }
+        .exam-header {
+            text-align: center;
+            border-bottom: 2px solid #000;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        .exam-header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+        }
+        .exam-header h2 {
+            margin: 5px 0;
+            font-size: 20px;
+        }
+        .meta-info {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+        .set-code {
+            border: 1.5px solid #000;
+            padding: 2px 10px;
+            display: inline-block;
+            margin: 5px 0;
+            font-weight: bold;
+        }
+        .instructions {
+            font-size: 14.5px;
+            text-align: justify;
+            border-bottom: 1.5px solid #000;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .student-info {
+            background: #e8eaf6;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .student-info input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #9fa8da;
+            border-radius: 4px;
+            font-size: 15px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+        .question-card {
+            border-bottom: 1px solid #e0e0e0;
+            padding: 15px 0;
+            page-break-inside: avoid;
+        }
+        .q-title {
+            font-weight: 600;
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+        .stem-box {
+            background: #f9f9f9;
+            border-left: 3px solid #3f51b5;
+            padding: 10px 15px;
+            margin: 15px 0 5px 0;
+            font-weight: 600;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 8px;
+        }
+        @media (max-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 16px;
+        }
+        .option-label:hover {
+            background: #f0f4ff;
+        }
+        .option-label input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+        .geometry-svg {
+            display: block;
+            margin: 10px 0;
+            max-width: 260px;
+        }
+        .data-table {
+            border-collapse: collapse;
+            width: 100%;
+            max-width: 500px;
+            margin: 10px 0;
+            text-align: center;
+            font-size: 15px;
+        }
+        .data-table th, .data-table td {
+            border: 1px solid #000;
+            padding: 6px 10px;
+        }
+        .submit-btn {
+            background: #1b5e20;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 25px;
+            font-family: inherit;
+        }
+        .submit-btn:hover {
+            background: #2e7d32;
+        }
+        .submit-btn:disabled {
+            background: #888;
+            cursor: not-allowed;
+        }
+        .result-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .result-content {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+        .correct-ans { background-color: #c8e6c9 !important; border-color: #2e7d32 !important; }
+        .wrong-ans { background-color: #ffcdd2 !important; border-color: #c62828 !important; }
+    </style>
+</head>
+<body>
+
+<div class="header-bar">
+    <div><strong>Om@R Math Care</strong> | গণিত (সেট কোড: ক)</div>
+    <div class="timer-box" id="timer">সময় বাকি: ০২:২০:০০</div>
+</div>
+
+<div class="container">
+    <div class="exam-header">
+        <h1>Om@R Math Care</h1>
+        <h2>নবম/দশম</h2>
+        <h2>গণিত</h2>
+        <div class="set-code">সেট কোড: ক</div>
+        <div class="meta-info">
+            <span>সময়- ২ ঘন্টা ২০ মিনিট</span>
+            <span>পূর্ণমান- ১০০</span>
+        </div>
+    </div>
+
+    <div class="instructions">
+        দ্রষ্টব্য: সরবরাহকৃত বহুনির্বাচনি অভীক্ষার উত্তরপত্রে প্রশ্নের ক্রমিক নম্বরের বিপরীতে প্রদত্ত বর্ণসম্বলিত বৃত্তসমুহ হতে সঠিক উত্তরের বৃত্তটি (●) বল পয়েন্ট কলম দ্বারা সম্পূর্ণ ভরাট করো। প্রতিটি প্রশ্নের মান ১। প্রশ্নপত্রে কোনো প্রকার দাগ/চিহ্ন দেয়া যাবেনা।
+    </div>
+
+    <div class="student-info">
+        <input type="text" id="studentName" placeholder="শিক্ষার্থীর নাম লিখুন *" required>
+        <input type="text" id="studentRoll" placeholder="রোল নম্বর লিখুন *" required>
+        <input type="text" id="studentClass" value="নবম/দশম" readonly>
+    </div>
+
+    <form id="examForm">
+        <div id="questionsContainer"></div>
+        <button type="submit" class="submit-btn" id="submitBtn">উত্তরপত্র সাবমিট করুন</button>
+    </form>
+</div>
+
+<div class="result-modal" id="resultModal">
+    <div class="result-content">
+        <h2>পরীক্ষা সম্পন্ন হয়েছে!</h2>
+        <p id="scoreDisplay" style="font-size: 20px; font-weight: bold;"></p>
+        <p id="sheetStatus" style="color: #1565c0; font-weight: bold;">Google Sheet-এ তথ্য পাঠানো হচ্ছে...</p>
+        <button onclick="closeModal()" style="padding: 10px 20px; font-size: 16px; cursor: pointer; margin-top: 10px;">উত্তরপত্র দেখুন</button>
+    </div>
+</div>
+
+<script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzp8KbDJhaAkAR1K6PoT1yF5Qzl2x35Q83AqP7qSOuxhPMxcInc7msEuApvd_tabpuU7A/exec";
+
+    // জ্যামিতিক চিত্রসমূহ (SVG)
+    const svgFigures = {
+        q31: `<svg class="geometry-svg" viewBox="0 0 220 200">
+                <circle cx="110" cy="100" r="75" fill="none" stroke="black" stroke-width="1.5"/>
+                <circle cx="110" cy="100" r="2.5" fill="black"/>
+                <text x="105" y="92" font-size="14">O</text>
+                <line x1="55" y1="150" x2="165" y2="150" stroke="black" stroke-width="1.5"/>
+                <text x="42" y="158" font-size="14">P</text>
+                <text x="168" y="158" font-size="14">Q</text>
+                <line x1="110" y1="100" x2="55" y2="150" stroke="black" stroke-width="1.5"/>
+                <line x1="110" y1="100" x2="165" y2="150" stroke="black" stroke-width="1.5"/>
+                <line x1="55" y1="150" x2="110" y2="25" stroke="black" stroke-width="1.5"/>
+                <line x1="165" y1="150" x2="110" y2="25" stroke="black" stroke-width="1.5"/>
+                <text x="106" y="20" font-size="14">R</text>
+                <line x1="55" y1="150" x2="110" y2="175" stroke="black" stroke-width="1.5"/>
+                <line x1="165" y1="150" x2="110" y2="175" stroke="black" stroke-width="1.5"/>
+                <text x="106" y="192" font-size="14">S</text>
+              </svg>`,
+        q32: `<svg class="geometry-svg" viewBox="0 0 240 160">
+                <circle cx="75" cy="80" r="55" fill="none" stroke="black" stroke-width="1.5"/>
+                <circle cx="75" cy="80" r="2.5" fill="black"/>
+                <text x="60" y="85" font-size="14">O</text>
+                <line x1="75" y1="80" x2="210" y2="80" stroke="black" stroke-width="1.5"/>
+                <text x="214" y="85" font-size="14">P</text>
+                <line x1="75" y1="80" x2="100" y2="30" stroke="black" stroke-width="1.5"/>
+                <line x1="100" y1="30" x2="210" y2="80" stroke="black" stroke-width="1.5"/>
+                <text x="95" y="24" font-size="14">A</text>
+                <line x1="75" y1="80" x2="100" y2="130" stroke="black" stroke-width="1.5"/>
+                <line x1="100" y1="130" x2="210" y2="80" stroke="black" stroke-width="1.5"/>
+                <text x="95" y="146" font-size="14">B</text>
+              </svg>`,
+        q33: `<svg class="geometry-svg" viewBox="0 0 220 200">
+                <circle cx="110" cy="100" r="70" fill="none" stroke="black" stroke-width="1.5"/>
+                <circle cx="110" cy="100" r="2.5" fill="black"/>
+                <text x="114" y="102" font-size="14">O</text>
+                <polygon points="60,150 160,150 165,65 80,38" fill="none" stroke="black" stroke-width="1.5"/>
+                <line x1="160" y1="150" x2="205" y2="150" stroke="black" stroke-width="1.5"/>
+                <line x1="110" y1="100" x2="80" y2="38" stroke="black" stroke-width="1.5"/>
+                <line x1="110" y1="100" x2="160" y2="150" stroke="black" stroke-width="1.5"/>
+                <text x="72" y="32" font-size="14">A</text>
+                <text x="46" y="155" font-size="14">B</text>
+                <text x="158" y="166" font-size="14">C</text>
+                <text x="170" y="65" font-size="14">D</text>
+                <text x="206" y="155" font-size="14">E</text>
+                <text x="168" y="144" font-size="12">50°</text>
+              </svg>`,
+        q34: `<svg class="geometry-svg" viewBox="0 0 220 200">
+                <circle cx="110" cy="100" r="75" fill="none" stroke="black" stroke-width="1.5"/>
+                <circle cx="110" cy="100" r="2.5" fill="black"/>
+                <text x="105" y="92" font-size="14">O</text>
+                <line x1="55" y1="150" x2="165" y2="150" stroke="black" stroke-width="1.5"/>
+                <text x="42" y="158" font-size="14">P</text>
+                <text x="168" y="158" font-size="14">Q</text>
+                <line x1="110" y1="100" x2="55" y2="150" stroke="black" stroke-width="1.5"/>
+                <line x1="110" y1="100" x2="165" y2="150" stroke="black" stroke-width="1.5"/>
+                <line x1="55" y1="150" x2="110" y2="25" stroke="black" stroke-width="1.5"/>
+                <line x1="165" y1="150" x2="110" y2="25" stroke="black" stroke-width="1.5"/>
+                <text x="106" y="20" font-size="14">R</text>
+                <line x1="55" y1="150" x2="110" y2="175" stroke="black" stroke-width="1.5"/>
+                <line x1="165" y1="150" x2="110" y2="175" stroke="black" stroke-width="1.5"/>
+                <text x="106" y="192" font-size="14">S</text>
+                <text x="72" y="122" font-size="12">17</text>
+              </svg>`,
+        q35: `<svg class="geometry-svg" viewBox="0 0 220 200">
+                <circle cx="110" cy="100" r="70" fill="none" stroke="black" stroke-width="1.5"/>
+                <circle cx="110" cy="100" r="2.5" fill="black"/>
+                <text x="105" y="90" font-size="14">O</text>
+                <line x1="40" y1="100" x2="180" y2="100" stroke="black" stroke-width="1.5"/>
+                <text x="26" y="105" font-size="14">P</text>
+                <text x="184" y="105" font-size="14">T</text>
+                <line x1="40" y1="100" x2="145" y2="40" stroke="black" stroke-width="1.5"/>
+                <line x1="180" y1="100" x2="145" y2="40" stroke="black" stroke-width="1.5"/>
+                <line x1="110" y1="100" x2="145" y2="40" stroke="black" stroke-width="1.5"/>
+                <text x="145" y="34" font-size="14">R</text>
+                <line x1="40" y1="100" x2="145" y2="160" stroke="black" stroke-width="1.5"/>
+                <line x1="180" y1="100" x2="145" y2="160" stroke="black" stroke-width="1.5"/>
+                <line x1="110" y1="100" x2="145" y2="160" stroke="black" stroke-width="1.5"/>
+                <text x="145" y="176" font-size="14">Q</text>
+              </svg>`,
+        q47: `<svg class="geometry-svg" viewBox="0 0 200 160">
+                <polygon points="50,30 50,130 150,130" fill="none" stroke="black" stroke-width="1.5"/>
+                <rect x="50" y="118" width="12" height="12" fill="none" stroke="black" stroke-width="1.2"/>
+                <text x="45" y="24" font-size="14">A</text>
+                <text x="36" y="138" font-size="14">B</text>
+                <text x="155" y="138" font-size="14">C</text>
+                <text x="34" y="85" font-size="14">2</text>
+                <text x="90" y="148" font-size="14">2√3</text>
+              </svg>`,
+        q48: `<svg class="geometry-svg" viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="70" fill="none" stroke="black" stroke-width="1.5"/>
+                <circle cx="100" cy="100" r="2.5" fill="black"/>
+                <text x="95" y="118" font-size="14">O</text>
+                <line x1="30" y1="100" x2="170" y2="100" stroke="black" stroke-width="1.5"/>
+                <text x="16" y="105" font-size="14">A</text>
+                <text x="174" y="105" font-size="14">B</text>
+                <line x1="30" y1="100" x2="135" y2="39" stroke="black" stroke-width="1.5"/>
+                <line x1="170" y1="100" x2="135" y2="39" stroke="black" stroke-width="1.5"/>
+                <line x1="100" y1="100" x2="135" y2="39" stroke="black" stroke-width="1.5"/>
+                <text x="135" y="32" font-size="14">C</text>
+              </svg>`,
+        q50: `<svg class="geometry-svg" viewBox="0 0 200 160">
+                <polygon points="50,30 50,130 150,130" fill="none" stroke="black" stroke-width="1.5"/>
+                <rect x="50" y="118" width="12" height="12" fill="none" stroke="black" stroke-width="1.2"/>
+                <text x="45" y="24" font-size="14">C</text>
+                <text x="36" y="138" font-size="14">A</text>
+                <text x="155" y="138" font-size="14">B</text>
+                <text x="36" y="85" font-size="14">1</text>
+                <text x="95" y="148" font-size="14">2</text>
+                <text x="55" y="62" font-size="13">y</text>
+                <text x="122" y="124" font-size="13">x</text>
+              </svg>`,
+        q51: `<svg class="geometry-svg" viewBox="0 0 200 160">
+                <polygon points="50,30 50,130 150,130" fill="none" stroke="black" stroke-width="1.5"/>
+                <rect x="50" y="118" width="12" height="12" fill="none" stroke="black" stroke-width="1.2"/>
+                <text x="45" y="24" font-size="14">C</text>
+                <text x="36" y="138" font-size="14">A</text>
+                <text x="155" y="138" font-size="14">B</text>
+                <text x="36" y="85" font-size="14">1</text>
+                <text x="105" y="75" font-size="14">2</text>
+                <text x="55" y="62" font-size="13">y</text>
+              </svg>`,
+        q52: `<svg class="geometry-svg" viewBox="0 0 220 200">
+                <line x1="130" y1="20" x2="130" y2="170" stroke="black" stroke-width="1.5"/>
+                <circle cx="130" cy="55" r="3" fill="black"/>
+                <line x1="40" y1="170" x2="130" y2="170" stroke="black" stroke-width="1.5"/>
+                <line x1="40" y1="170" x2="130" y2="105" stroke="black" stroke-width="1.5"/>
+                <rect x="120" y="160" width="10" height="10" fill="none" stroke="black" stroke-width="1.2"/>
+                <text x="135" y="25" font-size="14">A</text>
+                <text x="135" y="108" font-size="14">C</text>
+                <text x="135" y="175" font-size="14">B</text>
+                <text x="25" y="175" font-size="14">D</text>
+                <text x="102" y="135" font-size="13">60°</text>
+                <text x="138" y="145" font-size="13">10 মি.</text>
+              </svg>`,
+        q53: `<svg class="geometry-svg" viewBox="0 0 240 160">
+                <polygon points="40,130 160,130 200,40 80,40" fill="none" stroke="black" stroke-width="1.5"/>
+                <line x1="80" y1="40" x2="80" y2="130" stroke="black" stroke-width="1.2" stroke-dasharray="4"/>
+                <text x="75" y="34" font-size="14">A</text>
+                <text x="26" y="136" font-size="14">B</text>
+                <text x="165" y="136" font-size="14">C</text>
+                <text x="205" y="42" font-size="14">D</text>
+                <text x="85" y="90" font-size="14">h</text>
+                <text x="85" y="148" font-size="13">25 cm</text>
+                <text x="52" y="122" font-size="12">60°</text>
+              </svg>`,
+        q54: `<svg class="geometry-svg" viewBox="0 0 200 160">
+                <polygon points="50,30 50,130 150,130" fill="none" stroke="black" stroke-width="1.5"/>
+                <rect x="50" y="118" width="12" height="12" fill="none" stroke="black" stroke-width="1.2"/>
+                <text x="45" y="24" font-size="14">P</text>
+                <text x="36" y="138" font-size="14">Q</text>
+                <text x="155" y="138" font-size="14">R</text>
+                <text x="36" y="85" font-size="14">3</text>
+                <text x="55" y="62" font-size="13">60°</text>
+              </svg>`,
+        q55: `<svg class="geometry-svg" viewBox="0 0 240 160">
+                <polygon points="40,130 140,130 210,130 140,30" fill="none" stroke="black" stroke-width="1.5"/>
+                <line x1="140" y1="30" x2="140" y2="130" stroke="black" stroke-width="1.5"/>
+                <text x="136" y="24" font-size="14">A</text>
+                <text x="26" y="136" font-size="14">B</text>
+                <text x="136" y="148" font-size="14">D</text>
+                <text x="214" y="136" font-size="14">C</text>
+                <text x="165" y="146" font-size="13">20 মি.</text>
+                <text x="115" y="62" font-size="12">60°</text>
+                <text x="145" y="62" font-size="12">30°</text>
+              </svg>`,
+        q56: `<svg class="geometry-svg" viewBox="0 0 240 160">
+                <polygon points="40,130 190,130 115,30" fill="none" stroke="black" stroke-width="1.5"/>
+                <line x1="115" y1="30" x2="115" y2="130" stroke="black" stroke-width="1.5"/>
+                <line x1="80" y1="30" x2="155" y2="30" stroke="black" stroke-width="1.2" stroke-dasharray="3"/>
+                <text x="111" y="24" font-size="14">A</text>
+                <text x="26" y="136" font-size="14">B</text>
+                <text x="111" y="148" font-size="14">D</text>
+                <text x="194" y="136" font-size="14">C</text>
+                <text x="70" y="34" font-size="13">E</text>
+                <text x="85" y="45" font-size="11">30°</text>
+                <text x="130" y="45" font-size="11">30°</text>
+                <text x="150" y="124" font-size="12">60°</text>
+              </svg>`,
+        q58: `<svg class="geometry-svg" viewBox="0 0 220 170">
+                <polygon points="50,140 170,140 50,35" fill="none" stroke="black" stroke-width="1.5"/>
+                <line x1="50" y1="35" x2="150" y2="35" stroke="black" stroke-width="1.2"/>
+                <rect x="50" y="128" width="12" height="12" fill="none" stroke="black" stroke-width="1.2"/>
+                <text x="36" y="38" font-size="14">A</text>
+                <text x="36" y="145" font-size="14">B</text>
+                <text x="174" y="145" font-size="14">C</text>
+                <text x="90" y="52" font-size="13">60°</text>
+              </svg>`,
+        q81: `<svg class="geometry-svg" viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="70" fill="none" stroke="black" stroke-width="1.5"/>
+                <circle cx="100" cy="100" r="2.5" fill="black"/>
+                <text x="104" y="96" font-size="14">O</text>
+                <rect x="50.5" y="50.5" width="99" height="99" fill="none" stroke="black" stroke-width="1.5"/>
+                <line x1="50.5" y1="149.5" x2="149.5" y2="50.5" stroke="black" stroke-width="1.5"/>
+                <text x="38" y="48" font-size="14">A</text>
+                <text x="38" y="158" font-size="14">B</text>
+                <text x="153" y="158" font-size="14">C</text>
+                <text x="153" y="48" font-size="14">D</text>
+              </svg>`,
+        q86: `<svg class="geometry-svg" viewBox="0 0 220 160">
+                <polygon points="110,20 190,80 110,140 30,80" fill="none" stroke="black" stroke-width="1.5"/>
+                <line x1="30" y1="80" x2="190" y2="80" stroke="black" stroke-width="1.5"/>
+                <line x1="110" y1="20" x2="110" y2="140" stroke="black" stroke-width="1.5"/>
+                <text x="106" y="15" font-size="14">D</text>
+                <text x="15" y="85" font-size="14">A</text>
+                <text x="106" y="156" font-size="14">B</text>
+                <text x="195" y="85" font-size="14">C</text>
+                <text x="114" y="75" font-size="14">O</text>
+                <text x="62" y="75" font-size="12">4 cm</text>
+                <text x="115" y="112" font-size="12">3 cm</text>
+              </svg>`
+    };
+
+    // ১০০টি প্রশ্ন (PDF অনুযায়ী হুবহু)
+    const questions = [
+        { num: "০১", q: "$\\frac{2}{x+1}=\\frac{3}{2x-1}$ সমীকরণের মূল কোনটি?", opts: ["-5", "-3", "3", "5"], ans: 3 },
+        { num: "০২", q: "$x^{2}-5x-6=0$ সমীকরণের মূলদ্বয় নিচের কোনটি?", opts: ["(2, 3)", "$(2,-3)$", "(-1,6)", "$(-1,-6)$"], ans: 2 },
+        { num: "০৩", q: "$(x^{2}-3)^{2}=0$ সমীকরণের মূল কয়টি?", opts: ["1টি", "2টি", "3টি", "4টি"], ans: 3 },
+        { num: "০৪", q: "$x=\\sqrt{2x-1}$ হলে, $x$ এর মান কত?", opts: ["2", "1", "0", "-1"], ans: 1 },
+        { num: "০৫", q: "$(x-a-b)\\left(\\frac{1}{a}+\\frac{1}{b}\\right)=0$ হলে, $x$ এর মান কোনটি?", opts: ["$(a+b)$", "$-(a+b)$", "$\\left(\\frac{1}{a}+\\frac{1}{b}\\right)$", "$\\frac{b+a}{ab}$"], ans: 0 },
+        { num: "০৬", q: "$x^{2}=\\sqrt{3}x$ এর সমাধান সেট নিচের কোনটি?", opts: ["$\\{0,\\sqrt{3}\\}$", "$\\{0,-\\sqrt{3}\\}$", "$\\{0,3\\}$", "$\\{0,-3\\}$"], ans: 0 },
+        { num: "০৭", q: "$(x+7)(x-7)=15$ সমীকরণটির সমাধান সেট নিচের কোনটি?", opts: ["{-7,7}", "$\\{-8,8\\}$", "$\\{-8,22\\}$", "{8, 22}"], ans: 1 },
+        { num: "০৮", q: "$\\sqrt{2x-3}+5=0$ সমীকরণটির সমাধান সেট নিচের কোনটি?", opts: ["6", "{6}", "{}", "{0}"], ans: 2 },
+        { num: "০৯", q: "$\\sqrt{5x-\\frac{5}{2}}+2=1$ সমীকরণের সমাধান সেট কোনটি?", opts: ["$\\{\\frac{3}{10}\\}$", "$\\{\\frac{7}{10}\\}$", "{0}", "{}"], ans: 3 },
+        { num: "১০", q: "নিচের কোনটি অভেদ?", opts: ["$(x+2)^{2}+(x-2)^{2}=2x^{2}+8$", "$(x+y)^{2}+(x-y)^{2}=4xy$", "$(x+y)^{2}-(x-y)^{2}=2(x^{2}+y^{2})$", "$(x+4)^{2}+(x-4)^{2}=2x^{2}+16$"], ans: 0 },
+        { num: "১১", q: "$2x-1=\\frac{1-2x}{x}$ এর সমাধান সেট কোনটি?", opts: ["$\\{\\frac{1}{2},1\\}$", "$\\{1,-\\frac{1}{2}\\}$", "$\\{-1,\\frac{1}{2}\\}$", "$\\{2,-\\frac{1}{2}\\}$"], ans: 2 },
+        { num: "১২", q: "নিচের কোন দুইটি কোণের মাধ্যমে সমকোণী ত্রিভুজ অঙ্কন করা সম্ভব?", opts: ["$53^{\\circ},42^{\\circ}$", "$41^{\\circ},44^{\\circ}$", "$47^{\\circ},53^{\\circ}$", "$37^{\\circ},53^{\\circ}$"], ans: 3 },
+        { num: "১৩", q: "একটি সমকোণী ত্রিভুজ হবে, যদি এর বাহু তিনটির দৈর্ঘ্য হয় যথাক্রমে-", opts: ["$8,15,18$ একক", "$9,12,17$ একক", "$8,12,16$ একক", "$9,12,15$ একক"], ans: 3 },
+        { num: "১৪", q: "নির্দিষ্ট চতুর্ভুজ অঙ্কনের জন্য কয়টি স্বতন্ত্র উপাত্ত প্রয়োজন হয়?", opts: ["5টি", "4টি", "3টি", "2টি"], ans: 0 },
+        { num: "১৫", q: "সর্বনিম্ন কয়টি উপাত্ত জানা থাকলে একটি সামান্তরিক অঙ্কন সম্ভব?", opts: ["6", "5", "4", "3"], ans: 3 },
+        { num: "১৬", q: "দুইটি কর্ণের দৈর্ঘ্য দেওয়া থাকলে নিচের কোনটি আঁকা সম্ভব?", opts: ["ট্রাপিজিয়াম", "রম্বস", "আয়ত", "সামান্তরিক"], ans: 1 },
+        { num: "১৭", q: "একটি চতুর্ভুজ আঁকতে কোনটি প্রয়োজন?", opts: ["তিনটি বাহু ও একটি কর্ণ", "চারটি বাহু ও দুইটি কর্ণ", "তিনটি বাহু ও এদের অন্তর্ভুক্ত দুইটি কোণ", "একটি বাহু ও তিনটি কোণ"], ans: 2 },
+        { num: "১৮", q: "সামান্তরিক অঙ্কনের জন্য নিচের কোন উপাত্তটি সঠিক?", opts: ["চারটি বাহু ও একটি কোণ", "দুইটি সংলগ্ন বাহু ও এদের অন্তর্ভুক্ত কোণ", "চারটি বাহু ও একটি কর্ণ", "দুইটি বাহু ও তিনটি কোণ"], ans: 1 },
+        { num: "১৯", q: "$\\triangle PQR$ আঁকার জন্য নিচের কোন তথ্যগুলো প্রযোজ্য হবে?", opts: ["$\\angle P=60^{\\circ}, \\angle Q=50^{\\circ}, \\angle R=80^{\\circ}$", "$\\angle P=50^{\\circ}, \\angle Q=50^{\\circ}, \\angle R=90^{\\circ}$", "$PQ = 4$ সে.মি., $QR = 7$ সে.মি., $PR=11$ সে.মি.", "$PQ = 6$ সে.মি., $QR = 9$ সে.মি., $PR=12$ সে.মি."], ans: 3 },
+        { num: "২০", q: "নিচের কোন দৈর্ঘ্যের বাহুগুলো দ্বারা ত্রিভুজ অঙ্কন করা সম্ভব?", opts: ["2 সে.মি., 3 সে.মি., 6 সে.মি.", "2 সে.মি., 4 সে.মি., 5 সে.মি.", "3 সে.মি., 5 সে.মি., 8 সে.মি.", "4 সে.মি., 4 সে.মি., 8 সে.মি."], ans: 1 },
+        { num: "২১", q: "কোনো বৃত্তের অধিচাপে অন্তর্লিখিত কোণ-", opts: ["সূক্ষ্মকোণ", "সমকোণ", "স্থূলকোণ", "প্রবৃদ্ধকোণ"], ans: 0 },
+        { num: "২২", q: "কোনো বৃত্তের উপচাপে অন্তর্লিখিত কোণ-", opts: ["সূক্ষ্মকোণ", "স্থূলকোণ", "সমকোণ", "সরলকোণ"], ans: 1 },
+        { num: "২৩", q: "উপচাপের অনুবন্ধী চাপে অন্তর্লিখিত কোণ কোন ধরনের কোণ?", opts: ["সূক্ষ্মকোণ", "সমকোণ", "স্থূলকোণ", "পূরককোণ"], ans: 0 },
+        { num: "২৪", q: "কোনো বৃত্তচাপে অন্তর্লিখিত কোণ $120^{\\circ}$ হলে, বৃত্তচাপটি হবে-", opts: ["উপচাপ", "অর্ধচাপ", "অর্ধবৃত্ত", "কোনোটিই নয়"], ans: 0 },
+        { num: "২৫", q: "বৃত্তে অন্তর্লিখিত সামান্তরিক একটি-", opts: ["রম্বস", "আয়ত", "বর্গ", "ট্রাপিজিয়াম"], ans: 1 },
+        { num: "২৬", q: "কোনো ত্রিভুজে কয়টি বহিবৃত্ত আঁকা যায়?", opts: ["4", "3", "2", "1"], ans: 1 },
+        { num: "২৭", q: "বৃত্তের বহিঃস্থ কোনো বিন্দু থেকে ঐ বৃত্তে সর্বোচ্চ কয়টি স্পর্শক আঁকা যায়?", opts: ["1", "2", "3", "4"], ans: 1 },
+        { num: "২৮", q: "সমকোণী ত্রিভুজের ক্ষেত্রে পরিকেন্দ্র ত্রিভুজের কোথায় অবস্থিত?", opts: ["অভ্যন্তরে", "বহির্ভাগে", "অতিভুজের উপর", "লম্বের উপর"], ans: 2 },
+        { num: "২৯", q: "স্থূলকোণী ত্রিভুজের পরিকেন্দ্র কোথায় অবস্থান করে?", opts: ["ত্রিভুজের অভ্যন্তরে", "ত্রিভুজের বহির্ভাগে", "ত্রিভুজের শীর্ষবিন্দুতে", "ত্রিভুজের যেকোনো বাহুর উপরে"], ans: 1 },
+        { num: "৩০", q: "$O$ কেন্দ্রবিশিষ্ট বৃত্তের $AB$ জ্যা এর মধ্যবিন্দু $D$ এবং $\\angle OAB=50^{\\circ}$ হলে, $\\angle AOB =$ কত?", opts: ["$75^{\\circ}$", "$80^{\\circ}$", "$90^{\\circ}$", "$100^{\\circ}$"], ans: 1 },
+        { num: "৩১", svg: "q31", q: "চিত্রে, $PQ=30$ সে.মি., $OP=17$ সে.মি., $\\angle PSQ=120^{\\circ}$ হলে, $\\angle POQ$ এর মান কত?", opts: ["$60^{\\circ}$", "$90^{\\circ}$", "$120^{\\circ}$", "$240^{\\circ}$"], ans: 2 },
+        { num: "৩২", svg: "q32", q: "$OP=13$ সেন্টিমিটার, $OA=5$ সেন্টিমিটার এবং $\\angle OPB=30^{\\circ}$। $\\triangle OBP$ এর ক্ষেত্রফল কত?", opts: ["30 সেন্টিমিটার", "40 সেন্টিমিটার", "30 বর্গ সেন্টিমিটার", "40 বর্গ সেন্টিমিটার"], ans: 2 },
+        { num: "৩৩", svg: "q33", q: "$\\angle AOC =$ কত?", opts: ["$20^{\\circ}$", "$35^{\\circ}$", "$100^{\\circ}$", "$140^{\\circ}$"], ans: 2 },
+        { num: "৩৪", svg: "q34", q: "চিত্রে, $PQ=30$ সে.মি., $OP=17$ সে.মি., $\\angle PSQ=120^{\\circ}$ হলে, $\\angle POQ$ এর মান কত?", opts: ["$60^{\\circ}$", "$90^{\\circ}$", "$120^{\\circ}$", "$240^{\\circ}$"], ans: 2 },
+        { num: "৩৫", svg: "q35", q: "$PQTR$ বৃত্তে-<br>i. $\\angle QPT=40^{\\circ}$<br>ii. $\\angle QOT=2\\angle QPT$<br>iii. $\\angle ROT=\\angle OPR+\\angle ORP$<br>নিচের কোনটি সঠিক?", opts: ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], ans: 2 },
+        { num: "৩৬", q: "$\\sin\\theta\\sqrt{1+\\tan^{2}\\theta}=$ কত?", opts: ["$\\operatorname{cosec}\\theta$", "$\\sec\\theta$", "$\\cot\\theta$", "$\\tan\\theta$"], ans: 3 },
+        { num: "৩৭", q: "$\\sin\\theta\\sqrt{\\operatorname{cosec}^{2}\\theta-1}=$ কত?", opts: ["$\\cos\\theta$", "$\\cot\\theta$", "$\\tan\\theta$", "$\\sin\\theta$"], ans: 0 },
+        { num: "৩৮", q: "$\\sec\\theta\\sqrt{1-\\cos^{2}\\theta}=$ কত?", opts: ["$\\tan\\theta$", "$\\cot\\theta$", "$\\sin\\theta$", "$\\cos\\theta$"], ans: 0 },
+        { num: "৩৯", q: "$1+\\tan^{2}\\theta=4$ হলে, $\\theta$ এর মান কত?", opts: ["$0^{\\circ}$", "$30^{\\circ}$", "$45^{\\circ}$", "$60^{\\circ}$"], ans: 3 },
+        { num: "৪০", q: "$\\sin\\theta=\\frac{1}{2}$ হলে, $\\tan\\theta$ এর মান কত?", opts: ["$\\frac{1}{\\sqrt{3}}$", "$\\frac{\\sqrt{3}}{2}$", "$\\sqrt{3}$", "2"], ans: 0 },
+        { num: "৪১", q: "$\\sin A=\\frac{1}{x}$ হলে, $\\cot A$ এর মান নিচের কোনটি?", opts: ["$\\sqrt{x-1}$", "$\\sqrt{x^{2}+1}$", "$\\sqrt{x^{2}-1}$", "$\\sqrt{x+1}$"], ans: 2 },
+        { num: "৪২", q: "$\\operatorname{cosec}A+\\cot A=\\frac{1}{2}$ হলে, $\\operatorname{cosec}A-\\cot A=$ কত?", opts: ["$\\frac{1}{2}$", "$\\frac{1}{3}$", "$\\frac{3}{2}$", "2"], ans: 3 },
+        { num: "৪৩", q: "$\\tan(\\theta-30^{\\circ})=\\sqrt{3}$ হলে, $\\sin\\theta$ এর মান কত?", opts: ["0", "$\\frac{1}{2}$", "$\\frac{\\sqrt{3}}{2}$", "1"], ans: 3 },
+        { num: "৪৪", q: "$\\cos^{2}\\theta-\\sin^{2}\\theta=1$ হলে, $\\theta$ এর মান কত?", opts: ["$0^{\\circ}$", "$45^{\\circ}$", "$60^{\\circ}$", "$90^{\\circ}$"], ans: 0 },
+        { num: "৪৫", q: "যদি $\\sec A+\\tan A=\\sqrt{5}$ হয়, তবে $\\sin A =$ কত?", opts: ["$\\sqrt{5}$", "$\\frac{3}{2}$", "$\\frac{2}{3}$", "$\\frac{1}{\\sqrt{5}}$"], ans: 2 },
+        { num: "৪৬", q: "$\\cos^{2}\\theta-\\sin^{2}\\theta=2$ হলে, $\\cos^{4}\\theta-\\sin^{4}\\theta=$ কত?", opts: ["0", "$\\frac{1}{2}$", "1", "2"], ans: 3 },
+        { num: "৪৭", svg: "q47", q: "$\\angle A$ এর মান কোনটি?", opts: ["$90^{\\circ}$", "$60^{\\circ}$", "$45^{\\circ}$", "$30^{\\circ}$"], ans: 1 },
+        { num: "৪৮", stem: "নিচের উদ্দীপকটি পড়ে ৪৮ ও ৪৯ নম্বর প্রশ্নের উত্তর দাও।<br>" + svgFigures.q48 + "চিত্রে, $O$ কেন্দ্রবিশিষ্ট $ABC$ বৃত্ত এবং $\\angle ABC=60^{\\circ}$।", q: "$\\angle ACO=$ কত?", opts: ["$60^{\\circ}$", "$45^{\\circ}$", "$30^{\\circ}$", "$15^{\\circ}$"], ans: 2 },
+        { num: "৪৯", q: "$\\sin\\angle BAC=$ কত?", opts: ["$\\frac{\\sqrt{3}}{2}$", "1", "$\\frac{1}{\\sqrt{2}}$", "$\\frac{1}{2}$"], ans: 0 },
+        { num: "৫০", svg: "q50", q: "$\\sin^{2}y-\\tan^{2}x$ এর মান কত?", opts: ["$\\frac{7}{6}$", "$\\frac{1}{2}$", "$\\frac{5}{4}$", "$\\frac{11}{20}$"], ans: 3 },
+        { num: "৫১", svg: "q51", q: "$\\tan y$ এর মান নিচের কোনটি?", opts: ["$\\sqrt{3}$", "$\\frac{1}{\\sqrt{3}}$", "$\\frac{2}{\\sqrt{3}}$", "$\\frac{1}{2}$"], ans: 0 },
+        { num: "৫২", svg: "q52", q: "চিত্রে, $AB$ এর দৈর্ঘ্য কত?", opts: ["20.0 মিটার", "21.55 মিটার", "24.14 মিটার", "30.0 মিটার"], ans: 3 },
+        { num: "৫৩", svg: "q53", q: "চিত্রে, $h$ এর মান কত?", opts: ["$25\\sqrt{3}$ সে.মি.", "$25+\\sqrt{3}$ সে.মি.", "$25-\\sqrt{3}$ সে.মি.", "$\\frac{25}{\\sqrt{3}}$ সে.মি."], ans: 0 },
+        { num: "৫৪", stem: "নিচের উদ্দীপকটি পড়ে ৫৪ নম্বর প্রশ্নের উত্তর দাও।" + svgFigures.q54, q: "$PR$ এর দৈর্ঘ্য কত মিটার?", opts: ["$\\frac{3\\sqrt{3}}{2}$", "$3\\sqrt{3}$", "$\\sqrt{36}$", "$6\\sqrt{3}$"], ans: 2 },
+        { num: "৫৫", svg: "q55", q: "চিত্রে, $BD$ এর দৈর্ঘ্য কত?", opts: ["$20\\sqrt{3}$ মি.", "$40\\sqrt{3}$ মি.", "60 মি.", "80 মি."], ans: 2 },
+        { num: "৫৬", stem: "নিচের উদ্দীপকটি পড়ে ৫৬ নম্বর প্রশ্নের উত্তর দাও।" + svgFigures.q56 + "$BC=18$ সে.মি.", q: "$AD$ এর দৈর্ঘ্য কত মিটার?", opts: ["$36\\sqrt{3}$", "36", "$12\\sqrt{3}$", "12"], ans: 2 },
+        { num: "৫৭", q: "12 মিটার দীর্ঘ একটি মই দেওয়াল থেকে $6\\sqrt{3}$ মিটার দূরে ভূমির সাথে $\\theta$ কোণ উৎপন্ন করে দেওয়ালের ছাদ স্পর্শ করে। $\\theta$ এর মান কত?", opts: ["$30^{\\circ}$", "$45^{\\circ}$", "$60^{\\circ}$", "$90^{\\circ}$"], ans: 0 },
+        { num: "৫৮", stem: "নিচের উদ্দীপকটি পড়ে ৫৮ নম্বর প্রশ্নের উত্তর দাও।" + svgFigures.q58, q: "কোনটি সঠিক?", opts: ["$A$ বিন্দুতে $B$ বিন্দুর অবনতি কোণ $60^{\\circ}$", "$C$ বিন্দুতে $A$ বিন্দুর উন্নতি কোণ $30^{\\circ}$", "$A$ বিন্দুতে $C$ বিন্দুর অবনতি কোণ $60^{\\circ}$", "$A$ বিন্দুতে $C$ বিন্দুর অবনতি কোণ $30^{\\circ}$"], ans: 2 },
+        { num: "৫৯", q: "$a, b, c$ ক্রমিক সমানুপাতী হলে, নিচের কোনটি সঠিক?", opts: ["$a^{2}=bc$", "$b^{2}=ac$", "$ab=bc$", "$c^{2}=ab$"], ans: 1 },
+        { num: "৬০", q: "261 টি আম তিন ভাইয়ের মধ্যে $\\frac{1}{3} : \\frac{1}{5} : \\frac{1}{9}$ অনুপাতে ভাগ করে দিলে, ১ম ভাই কতটি আম পাবে?", opts: ["45", "81", "90", "135"], ans: 3 },
+        { num: "৬১", q: "দুটি সংখ্যার অনুপাত $3:4$ এবং তাদের গ.সা.গু. 4 হলে, সংখ্যা দুইটির বর্গের সমষ্টি কত?", opts: ["25", "28", "49", "400"], ans: 3 },
+        { num: "৬২", q: "দুইটি সংখ্যার অনুপাত $3:4$ এবং তাদের গ.সা.গু. 3 হলে, সংখ্যা দুইটির ল.সা.গু. কত?", opts: ["4", "9", "12", "36"], ans: 3 },
+        { num: "৬৩", q: "যদি $\\frac{x}{y}=\\frac{2}{3}$ হয়, তবে $\\frac{6x+y}{3x+2y}$ এর মান কত?", opts: ["$\\frac{4}{5}$", "$\\frac{14}{15}$", "$\\frac{5}{4}$", "$\\frac{20}{13}$"], ans: 2 },
+        { num: "৬৪", q: "নিচের কোনটি সমানুপাতিক রাশি?", opts: ["$1:2=3:4$", "$5:6=15:18$", "$4:6=6:4$", "$3:5=9:25$"], ans: 1 },
+        { num: "৬৫", q: "$\\frac{3m+n}{n-m}=9$ হলে, $m:n=$ কত?", opts: ["2:3", "3:2", "5:1", "1:5"], ans: 0 },
+        { num: "৬৬", q: "যদি কোনো বর্গক্ষেত্রের প্রত্যেক বাহুর দৈর্ঘ্য $20\\%$ বৃদ্ধি পায়, তবে ক্ষেত্রফল শতকরা কত ভাগ বৃদ্ধি পাবে?", opts: ["36", "44", "72", "80"], ans: 1 },
+        { num: "৬৭", q: "যদি $x$ এর $10\\%$ এবং $y$ এর $25\\%$ সমান হয়, তাহলে $x : y$ কোনটি?", opts: ["3:4", "4:3", "2:5", "$5:2$"], ans: 3 },
+        { num: "৬৮", q: "$64+32+16+8+...$ ধারাটির অষ্টম পদ কত?", opts: ["$\\frac{1}{2}$", "$\\frac{1}{4}$", "2", "4"], ans: 0 },
+        { num: "৬৯", q: "$\\frac{1}{\\sqrt{3}}+\\frac{1}{3}+\\frac{1}{3\\sqrt{3}}+.......$ ধারাটির সপ্তম পদ নিচের কোনটি?", opts: ["$9\\sqrt{3}$", "27", "$27\\sqrt{3}$", "$\\frac{1}{27\\sqrt{3}}$"], ans: 3 },
+        { num: "৭০", q: "$2+x+y+z+162$ গুণোত্তর ধারাটির চতুর্থ পদ কোনটি?", opts: ["18", "27", "54", "81"], ans: 2 },
+        { num: "৭১", q: "$1+4+16+...$ ধারাটির কততম পদ 1024?", opts: ["৫ম", "৬ষ্ঠ", "১০ম", "১১তম"], ans: 1 },
+        { num: "৭২", q: "$-2+2-2+2-...$ গুণোত্তর ধারাটির সাধারণ অনুপাত কত?", opts: ["-4", "-1", "1", "4"], ans: 1 },
+        { num: "৭৩", q: "$1+\\frac{1}{3}+\\frac{1}{9}+...$ ধারাটির প্রথম ৮টি পদের সমষ্টি কত?", opts: ["$\\frac{364}{243}$", "$\\frac{1093}{729}$", "$\\frac{3280}{2187}$", "$\\frac{6560}{6561}$"], ans: 2 },
+        { num: "৭৪", q: "$5+15+p+q+405$ গুণোত্তর ধারাটির প্রথম চারটি পদের সমষ্টি কত?", opts: ["80", "100", "120", "200"], ans: 3 },
+        { num: "৭৫", q: "$-5+5-5+.....$ ধারাটির প্রথম 100 পদের সমষ্টি কত?", opts: ["0", "-5", "5", "500"], ans: 0 },
+        { num: "৭৬", q: "$5+8+11+14+...$ ধারাটির ক্ষেত্রে-<br>i. সাধারণ অন্তর 3<br>ii. $n$ তম পদ $3n+2$<br>iii. প্রথম 10 টি পদের সমষ্টি 185<br>নিচের কোনটি সঠিক?", opts: ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], ans: 3 },
+        { num: "৭৭", q: "$39+36+33+........$ একটি সমান্তর ধারা হলে-<br>i. ধারাটির সাধারণ অন্তর $-3$<br>ii. ধারাটির 10ম পদ 12<br>iii. ধারাটির ১ম 10টি পদের সমষ্টি 165<br>নিচের কোনটি সঠিক?", opts: ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], ans: 0 },
+        { num: "৭৮", q: "$2-2+2-2+...$ ধারাটির-<br>i. $(2n+2)$ তম পদের মান $-2$<br>ii. $(2n+1)$ সংখ্যক পদের সমষ্টি 1<br>iii. পদ সংখ্যা অসীম<br>নিচের কোনটি সঠিক?", opts: ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], ans: 1 },
+        { num: "৭৯", q: "একটি আয়তাকার কক্ষের দৈর্ঘ্য 4 মিটার এবং প্রস্থ 3 মিটার হলে, এর কর্ণের দৈর্ঘ্য কত?", opts: ["$3\\sqrt{2}$ মিটার", "5 মিটার", "$4\\sqrt{2}$ মিটার", "7 মিটার"], ans: 1 },
+        { num: "৮০", q: "একটি বৃত্তের ব্যাস 12 সে.মি. হলে, এর পরিধি কত সে.মি.?", opts: ["37.70 সে.মি.", "75.40 সে.মি.", "113.10 সে.মি.", "452.39 সে.মি."], ans: 0 },
+        { num: "৮১", svg: "q81", q: "চিত্রে, $ABCD$ হলো $O$ কেন্দ্রবিশিষ্ট বৃত্তে অন্তর্লিখিত বর্গ। $AC$ বৃত্তটির ব্যাস এবং $AC=4\\sqrt{2}$ সে.মি. হলে, বৃত্তক্ষেত্রটির ক্ষেত্রফল কত?", opts: ["8 বর্গ সে.মি.", "12 বর্গ সে.মি.", "$16\\pi$ বর্গ সে.মি.", "$32\\pi$ বর্গ সে.মি."], ans: 2 },
+        { num: "৮২", q: "একটি বর্গের অন্তর্বৃত্তের ব্যাসার্ধ 3 সে.মি. হলে, বর্গের বাহুর দৈর্ঘ্য কত?", opts: ["$\\sqrt{3}$ সে.মি.", "$\\sqrt{6}$ সে.মি.", "3 সে.মি.", "6 সে.মি."], ans: 3 },
+        { num: "৮৩", q: "একটি সুষম পঞ্চভুজের কৌণিক বিন্দুতে কত ডিগ্রি কোণ উৎপন্ন করে?", opts: ["$108^{\\circ}$", "$60^{\\circ}$", "$54^{\\circ}$", "$36^{\\circ}$"], ans: 0 },
+        { num: "৮৪", q: "আয়তাকার ঘরের মেঝের পরিসীমা 20 মিটার। আয়তাকার ঘরের পরিসীমা একটি বেলনের ভূমির ব্যাস হলে, বেলনটির ভূমির ক্ষেত্রফল কত?", opts: ["10 বর্গ মি.", "20 বর্গ মি.", "$100\\pi$ বর্গ মি.", "$400\\pi$ বর্গ মি."], ans: 2 },
+        { num: "৮৫", q: "একটি সুষম ষড়ভুজের ক্ষেত্রফল $18\\sqrt{3}$ বর্গ একক হলে, এর বাহুর দৈর্ঘ্য কত একক?", opts: ["3", "$2\\sqrt{3}$", "6", "9"], ans: 1 },
+        { num: "৮৬", svg: "q86", q: "$ABCD$ রম্বসের $\\triangle AOB$ এর ক্ষেত্রফল কত বর্গ সে.মি.?", opts: ["6", "12", "10", "3"], ans: 0 },
+        { num: "৮৭", q: "উপাত্তসমূহ সারণিভুক্ত করা হলে প্রতি শ্রেণিতে যতগুলো উপাত্ত অন্তর্ভুক্ত হয়, তার নির্দেশক নিচের কোনটি?", opts: ["শ্রেণি সীমা", "শ্রেণির মধ্যবিন্দু", "শ্রেণি সংখ্যা", "শ্রেণির গণসংখ্যা"], ans: 3 },
+        { num: "৮৮", q: "নিচের কোনটি বিচ্ছিন্ন চলক?", opts: ["বয়স", "উচ্চতা", "ওজন", "জনসংখ্যা"], ans: 3 },
+        { num: "৮৯", table: `<tr><th>শ্রেণিব্যাপ্তি</th><td>51-60</td><td>61-70</td><td>71-80</td><td>81-90</td><td>91-100</td></tr><tr><th>গণসংখ্যা</th><td>8</td><td>12</td><td>15</td><td>7</td><td>8</td></tr>`, q: "মধ্যক শ্রেণির ক্রমযোজিত গণসংখ্যা কোনটি?", opts: ["42", "35", "20", "15"], ans: 1 },
+        { num: "৯০", table: `<tr><th>শ্রেণিব্যাপ্তি</th><td>31-40</td><td>41-50</td><td>51-60</td><td>61-70</td><td>71-80</td></tr><tr><th>গণসংখ্যা</th><td>5</td><td>8</td><td>12</td><td>9</td><td>6</td></tr>`, q: "মধ্যক নির্ণয়ের ক্ষেত্রে-<br>i. $\\frac{n}{2}=20$<br>ii. $f_{m}=12$<br>iii. $F_{c}=15$<br>নিচের কোনটি সঠিক?", opts: ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], ans: 0 },
+        { num: "৯১", q: "9, 7, 7, 15, 10, 15, 11, 8, 10, 9, 10 উপাত্তগুলোর প্রচুরক কত?", opts: ["15", "10", "9", "7"], ans: 1 },
+        { num: "৯২", table: `<tr><th>শ্রেণিব্যাপ্তি</th><td>20-24</td><td>25-29</td><td>30-34</td><td>35-39</td><td>40-44</td><td>45-49</td></tr><tr><th>গণসংখ্যা</th><td>3</td><td>7</td><td>8</td><td>10</td><td>4</td><td>2</td></tr>`, q: "প্রচুরক নিচের কোনটি?", opts: ["36.25", "38.75", "41.67", "55.00"], ans: 0 },
+        { num: "৯৩", q: "বিচ্ছিন্ন চলকের ক্ষেত্রে-<br>i. বাংলাদেশের মোট গ্রাম হলো বিচ্ছিন্ন চলক<br>ii. তাপমাত্রা ও বয়স হলো বিচ্ছিন্ন চলক<br>iii. বাংলাদেশের মোট উপজেলা হলো বিচ্ছিন্ন চলক<br>নিচের কোনটি সঠিক?", opts: ["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"], ans: 2 },
+        { num: "৯৪", q: "গণসংখ্যার সারণি তৈরি করতে-<br>i. পরিসর নির্ধারণ করতে হবে<br>ii. ক্রমযোজিত গণসংখ্যা প্রয়োজন<br>iii. শ্রেণিসংখ্যা নির্ধারণ করতে হবে<br>নিচের কোনটি সঠিক?", opts: ["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"], ans: 2 },
+        { num: "৯৫", q: "ক্রমযোজিত গণসংখ্যা প্রয়োজন-<br>i. মধ্যক নির্ণয়ে<br>ii. অজিভ রেখা অঙ্কনে<br>iii. প্রচুরক নির্ণয়ে<br>নিচের কোনটি সঠিক?", opts: ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], ans: 0 },
+        { num: "৯৬", q: "উপাত্তের ক্ষেত্রে প্রচুরক-<br>i. কেন্দ্রীয় প্রবণতার পরিমাপ<br>ii. একাধিক হতে পারে<br>iii. সবচেয়ে বেশি বার উপস্থাপিত মান<br>নিচের কোনটি সঠিক?", opts: ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], ans: 3 },
+        { num: "৯৭", table: `<tr><th>শ্রেণিব্যাপ্তি</th><td>31-40</td><td>41-50</td><td>51-60</td><td>61-70</td><td>71-80</td></tr><tr><th>গণসংখ্যা</th><td>4</td><td>6</td><td>10</td><td>8</td><td>2</td></tr>`, q: "প্রচুরক কত?", opts: ["64.33", "57.67", "56", "51"], ans: 1 },
+        { num: "৯৮", table: `<tr><th>শ্রেণিব্যাপ্তি</th><td>30-39</td><td>40-49</td><td>50-59</td><td>60-69</td><td>70-79</td></tr><tr><th>গণসংখ্যা</th><td>5</td><td>6</td><td>10</td><td>6</td><td>3</td></tr>`, q: "প্রচুরক কত?", opts: ["53", "54", "55", "56"], ans: 2 },
+        { num: "৯৯", table: `<tr><th>ওজন</th><td>46-50</td><td>51-55</td><td>56-60</td><td>61-65</td><td>66-70</td></tr><tr><th>গণসংখ্যা</th><td>5</td><td>10</td><td>12</td><td>15</td><td>20</td></tr>`, q: "প্রচুরক শ্রেণির নিম্নসীমা কত?", opts: ["46", "56", "61", "66"], ans: 3 },
+        { num: "১০০", table: `<tr><th>শ্রেণিব্যাপ্তি</th><td>11-20</td><td>21-30</td><td>31-40</td><td>41-50</td><td>51-60</td></tr><tr><th>গণসংখ্যা</th><td>4</td><td>15</td><td>20</td><td>10</td><td>7</td></tr>`, q: "প্রচুরক নির্ণয়ের ক্ষেত্রে $\\frac{f_{1}}{f_{1}+f_{2}}$ এর মান কত?", opts: ["0.08", "0.16", "0.25", "0.33"], ans: 3 }
+    ];
+
+    const optionLetters = ["ক", "খ", "গ", "ঘ"];
+    const container = document.getElementById("questionsContainer");
+
+    questions.forEach((item, index) => {
+        if (item.stem) {
+            const stemDiv = document.createElement("div");
+            stemDiv.className = "stem-box";
+            stemDiv.innerHTML = item.stem;
+            container.appendChild(stemDiv);
+        }
+
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = `q-card-${index}`;
+
+        let html = "";
+        if (item.svg) {
+            html += svgFigures[item.svg];
+        }
+        if (item.table) {
+            html += `<table class="data-table">${item.table}</table>`;
+        }
+        html += `<div class="q-title">${item.num}। ${item.q}</div>`;
+        html += `<div class="options-grid">`;
+
+        item.opts.forEach((opt, optIdx) => {
+            html += `
+                <label class="option-label" id="lbl-${index}-${optIdx}">
+                    <input type="radio" name="q${index}" value="${optIdx}">
+                    <span>(${optionLetters[optIdx]}) ${opt}</span>
+                </label>
+            `;
+        });
+
+        html += `</div>`;
+        card.innerHTML = html;
+        container.appendChild(card);
+    });
+
+    // টাইমার: ২ ঘন্টা ২০ মিনিট = ১৪০ মিনিট = ৮৪০০ সেকেন্ড
+    let totalSeconds = (2 * 3600) + (20 * 60);
+    let isSubmitted = false;
+
+    function toBengaliNumber(num) {
+        const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        return num.toString().padStart(2, '0').split('').map(d => bnDigits[d] || d).join('');
+    }
+
+    const timerInterval = setInterval(() => {
+        if (isSubmitted) {
+            clearInterval(timerInterval);
+            return;
+        }
+        totalSeconds--;
+        let hrs = Math.floor(totalSeconds / 3600);
+        let mins = Math.floor((totalSeconds % 3600) / 60);
+        let secs = totalSeconds % 60;
+
+        document.getElementById("timer").innerText = 
+            `সময় বাকি: ${toBengaliNumber(hrs)}:${toBengaliNumber(mins)}:${toBengaliNumber(secs)}`;
+
+        if (totalSeconds <= 0) {
+            clearInterval(timerInterval);
+            alert("পরীক্ষার নির্ধারিত সময় শেষ! আপনার উত্তরপত্র স্বয়ংক্রিয়ভাবে সাবমিট হচ্ছে।");
+            submitExam(true);
+        }
+    }, 1000);
+
+    document.getElementById("examForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        submitExam(false);
+    });
+
+    function submitExam(isAuto) {
+        if (isSubmitted) return;
+
+        const nameInput = document.getElementById("studentName").value.trim();
+        const rollInput = document.getElementById("studentRoll").value.trim();
+
+        if (!isAuto && (!nameInput || !rollInput)) {
+            alert("অনুগ্রহ করে শিক্ষার্থীর নাম এবং রোল নম্বর লিখুন।");
+            return;
+        }
+
+        isSubmitted = true;
+        document.getElementById("submitBtn").disabled = true;
+
+        let score = 0;
+        let correctCount = 0;
+        let wrongCount = 0;
+        let unansweredCount = 0;
+
+        questions.forEach((item, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const correctLabel = document.getElementById(`lbl-${index}-${item.ans}`);
+            correctLabel.classList.add("correct-ans");
+
+            if (selected) {
+                const chosenVal = parseInt(selected.value);
+                if (chosenVal === item.ans) {
+                    score++;
+                    correctCount++;
+                } else {
+                    wrongCount++;
+                    document.getElementById(`lbl-${index}-${chosenVal}`).classList.add("wrong-ans");
+                }
+            } else {
+                unansweredCount++;
+            }
+
+            // সব ইনপুট লক করে দেওয়া
+            document.querySelectorAll(`input[name="q${index}"]`).forEach(inp => inp.disabled = true);
+        });
+
+        const studentName = nameInput || "অজানা শিক্ষার্থী (Auto Submit)";
+        const studentRoll = rollInput || "N/A";
+
+        document.getElementById("scoreDisplay").innerText = 
+            `প্রাপ্ত নম্বর: ${score} / ১০০ (সঠিক: ${correctCount}, ভুল: ${wrongCount}, উত্তর দেওয়া হয়নি: ${unansweredCount})`;
+        document.getElementById("resultModal").style.display = "flex";
+
+        // Google Sheet-এ ডেটা পাঠানো
+        const payload = {
+            name: studentName,
+            roll: studentRoll,
+            class: "নবম/দশম",
+            subject: "গণিত (সেট কোড: ক)",
+            score: score,
+            correct: correctCount,
+            wrong: wrongCount,
+            unanswered: unansweredCount,
+            submissionType: isAuto ? "Auto Submit (Time Up)" : "Manual Submit"
+        };
+
+        fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+        })
+        .then(() => {
+            document.getElementById("sheetStatus").innerText = "ফলাফল সফলভাবে Google Sheet-এ সংরক্ষিত হয়েছে!";
+        })
+        .catch(err => {
+            document.getElementById("sheetStatus").innerText = "Google Sheet-এ ডেটা পাঠাতে সমস্যা হয়েছে, তবে আপনার ফলাফল স্ক্রিনে দেখানো হচ্ছে।";
+            console.error(err);
+        });
+    }
+
+    function closeModal() {
+        document.getElementById("resultModal").style.display = "none";
+    }
+</script>
+
+</body>
+</html>
